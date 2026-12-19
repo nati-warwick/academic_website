@@ -4,28 +4,40 @@ import { profiles, publications } from './research'
 
 const experience = [
   ['2026 – Present', 'Reinforcement Learning Engineer', 'VSIM',
-    'I use vision-language and vision-language-action models to orchestrate lower-level robot policies, selecting and sequencing skills based on the task goal and what the robot sees. I integrate GPU physics into VLearn and train policies for the Unitree Go2, G1 and X-Trainer across thousands of parallel simulations. I evaluate navigation and manipulation on the physical G1 and X-Trainer to identify gaps between simulation and real-world performance.'],
+    'I use vision-language and vision-language-action models to plan long-horizon tasks and coordinate the robot policies that carry out each step. I integrate GPU physics into VLearn, where I train policies for the Unitree Go2, G1 and X-Trainer across thousands of parallel simulations. I test navigation on the G1 and object manipulation on the X-Trainer, comparing live telemetry with simulated behaviour.'],
   ['2022 – 2026', 'PhD Researcher', 'University of Warwick',
-    'I studied how agents learn from offline data and adapt when conditions change. I built reproducible PyTorch benchmarks and mentored PhD students on experimental design.'],
+    'My research on offline and offline-to-online reinforcement learning led to first-author papers at AAMAS 2025 and ICLR 2026. I built reproducible PyTorch benchmarks for MuJoCo control tasks, trained agents on GPUs and used Weights & Biases to compare results across ablation studies. I also mentored PhD students on framing research questions and designing experiments.'],
   ['2021 – 2022', 'Data Scientist (Consultant)', 'Kainos',
-    'I built explainable machine learning pipelines for clients and earned the Google Cloud Professional Machine Learning Engineer certification.'],
+    'I built machine learning pipelines in TensorFlow and NumPy that helped clients understand how their models made predictions. I was the first person at Kainos to earn the Google Cloud Professional Machine Learning Engineer certification.'],
   ['2018 – 2020', 'Quantitative Researcher', 'Superbet',
-    'I developed low-latency Bayesian models for sports pricing and worked with engineers to deploy them on AWS.'],
+    'I built low-latency Bayesian models to price betting markets for basketball, cricket and handball. I worked with engineers to deploy the models on AWS and integrate their predictions into trading systems.'],
 ]
 const education = [
   ['2022 – 2026', 'PhD in Reinforcement Learning', 'University of Warwick',
-    'Thesis — From Datasets to Decisions: Leveraging Data for Efficient Online Reinforcement Learning.'],
-  ['2014 – 2018', 'MEng in Information Engineering', 'University of Cambridge',
-    'Honours with Merit. My master’s project explored how recurrent neural networks can model movement in the primary motor cortex.'],
+    'How can agents use past experience to learn with fewer trials? I developed methods that help agents identify promising next states from records with missing actions and use uncertainty to decide when to rely on familiar behaviour.',
+    { label: 'PhD thesis', title: 'From Datasets to Decisions: Leveraging Data for Efficient Online Reinforcement Learning' }],
+  ['2014 – 2018', 'MEng in Information Engineering · Honours with Merit', 'University of Cambridge',
+    'I modelled how the primary motor cortex generates signals that control movement. Using MATLAB and Python, I built a recurrent neural network and tuned the connections between neurons to stabilise its activity. I then tested whether closed-loop feedback could steer the network’s output towards a target.',
+    {
+      label: 'Master’s project',
+      title: 'Control of movements in a model of the primary motor cortex',
+      modules: 'Probabilistic Machine Learning, Deep Learning and Structured Data, Computer Vision, Computational Neuroscience and Statistical Signal Analysis.',
+    }],
 ]
 
 function Timeline({title, entries}) {
   return <section id={title.toLowerCase()}>
     <h2>{title}</h2>
-    {entries.map(([dates, role, org, summary]) =>
+    {entries.map(([dates, role, org, summary, project]) =>
       <article key={org}>
         <small>{dates}</small>
-        <div><h3>{role}</h3><strong>{org}</strong><p>{summary}</p></div>
+        <div>
+          <h3>{role}</h3>
+          <strong>{org}</strong>
+          {project && <p><strong>{project.label}</strong> — <cite>{project.title}</cite></p>}
+          <p>{summary}</p>
+          {project?.modules && <p><strong>Selected modules</strong> — {project.modules}</p>}
+        </div>
       </article>)}
   </section>
 }

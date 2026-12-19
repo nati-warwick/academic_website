@@ -15,7 +15,7 @@ export const publications = [
       { label: "Poster", href: "https://iclr.cc/virtual/2026/poster/10009328" },
     ],
     abstract:
-      "We learn which states to aim for from recordings without action labels. An agent can use these predictions to learn faster when it starts interacting with its environment."
+      "Even when a dataset omits actions, the recorded states and rewards can tell an agent which changes are worth pursuing. We train a policy offline to choose from a discrete set of possible state changes. During online training, an inverse dynamics model learns which actions can produce those changes. On locomotion benchmarks, agents learned faster and achieved higher final returns with this guidance."
   },
   {
     title: "Evaluation-Time Policy Switching for Offline Reinforcement Learning",
@@ -25,12 +25,13 @@ export const publications = [
             { label: "Code", href: "https://github.com/nati-warwick/policy_switching"}
     ],
     abstract:
-      "We use uncertainty estimates to decide when an agent should follow its learned policy and when it should imitate the behaviour in its training data."
+      "An offline RL policy can overvalue actions that rarely appear in its training data. At each step, we use disagreement among critics and variation across recorded trajectories to decide whether to follow the RL policy or imitate the recorded behaviour. Switching between the two policies yielded higher average returns than either policy alone on all six AntMaze datasets."
   },
   {
     title: "Action Dimension Coordination via Centralised Critics for Continuous Control",
     venue: "In preparation · 2026",
     links: [],
-    abstract: "We investigate how centralised critics and attention can help agents coordinate multiple continuous actions."
+    abstract:
+      "We formulate continuous control as a multi-agent problem, with one agent per action dimension. In a robot arm, for example, each agent could choose the torque for one joint. To keep action selection efficient while allowing the agents to learn together, we introduce centralised critics that evaluate the combined effect of their choices."
   },
 ];
