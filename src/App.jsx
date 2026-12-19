@@ -42,16 +42,32 @@ function Portrait() {
 
 export default function App() {
   const header = useRef(null)
+  const [active, setActive] = useState('about')
   useLayoutEffect(() => {
     const bar = header.current
+    const sections = Array.from(document.querySelectorAll('main > [id]'))
+    const updateActive = () => {
+      const atBottom = window.scrollY > 0 &&
+        window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2
+      const marker = bar.offsetHeight + (window.innerHeight - bar.offsetHeight) * 0.2
+      const current = atBottom ? sections.at(-1) :
+        sections.findLast(section => section.getBoundingClientRect().top <= marker)
+      setActive(current?.id ?? 'about')
+    }
     const updateOffset = () => {
+      updateActive()
       document.documentElement.style.scrollPaddingTop = `${bar.offsetHeight}px`
     }
     updateOffset()
     const observer = new ResizeObserver(updateOffset)
     observer.observe(bar)
+    sections.forEach(section => observer.observe(section))
+    window.addEventListener('scroll', updateActive, { passive: true })
+    window.addEventListener('resize', updateActive)
     return () => {
       observer.disconnect()
+      window.removeEventListener('scroll', updateActive)
+      window.removeEventListener('resize', updateActive)
       document.documentElement.style.removeProperty('scroll-padding-top')
     }
   }, [])
@@ -68,7 +84,8 @@ export default function App() {
   return <div id="top" className={dark ? 'dark' : ''}>
     <header ref={header}>
       <nav>{['About','Publications','Experience','Education'].map(label =>
-        <a key={label} href={'#'+label.toLowerCase()}>{label}</a>)}</nav>
+        <a key={label} href={'#'+label.toLowerCase()}
+          aria-current={active === label.toLowerCase() ? 'location' : undefined}>{label}</a>)}</nav>
       <button onClick={changeTheme} aria-label={dark ? 'Use light theme' : 'Use dark theme'}>{dark ? <Sun/> : <Moon/>}</button>
       <a className="cv" href="/cv.pdf">View CV <ArrowUpRight/></a>
     </header>
