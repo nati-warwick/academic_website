@@ -1,1 +1,86 @@
-@import "tailwindcss";
+* { box-sizing: border-box }
+body { margin: 0; font: 17px/1.65 system-ui, sans-serif }
+#top {
+  --bg: #faf9f4;
+  --ink: #142f29;
+  --text: #40514c;
+  --green: #136958;
+  --line: #d5dcd4;
+  --accent: #bd512e;
+  background: var(--bg);
+  color: var(--text);
+  padding: 0 6vw;
+  overflow: clip;
+}
+#top.dark {
+  --bg: #10231f;
+  --ink: #f6f4e9;
+  --text: #c1d3cc;
+  --green: #86dbbd;
+  --line: #385149;
+  --accent: #ffa079;
+}
+main, header, footer { max-width: 1080px; margin: auto }
+header, footer, nav, .links { display: flex; align-items: center; gap: 26px }
+header, footer { padding: 22px 0; font-size: 15px }
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg);
+  box-shadow: 0 0 0 100vmax var(--bg);
+  clip-path: inset(0 -100vmax);
+  border-bottom: 1px solid var(--line);
+}
+nav { margin-right: auto }
+a, button, summary {
+  color: var(--green);
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+}
+a, button { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; min-height: 40px }
+a:hover, summary:hover { text-decoration: underline; text-underline-offset: 5px }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px }
+a svg, button svg { width: 18px; height: 18px }
+button { background: transparent; border: none; padding: 10px }
+button:hover { color: var(--accent) }
+nav a, h1, h2, h3, b { color: var(--ink) }
+.cv { border-radius: 8px; background: var(--ink); color: var(--bg); padding: 2px 17px }
+#about { display: grid; grid-template-columns: 3fr 2fr; align-items: center; padding: 72px 0; gap: 3% }
+small { font-size: 14px; color: var(--green); font-weight: 650 }
+#about small { text-transform: uppercase; font-size: 12px; letter-spacing: .13em }
+#about small:before { content: ''; display: inline-block; background: var(--accent); width: 8px; height: 8px; margin-right: 10px; border-radius: 50% }
+h1, h2 { font: normal clamp(48px,5.6vw,74px)/1.08 Georgia, serif; letter-spacing: -.05em; margin: 14px 0 22px }
+p { margin: 10px 0; max-width: 66ch }
+.links { margin-top: 22px; flex-wrap: wrap; row-gap: 0 }
+.portrait { position: relative; display: grid; place-items: center }
+.portrait svg { position: absolute; width: 125%; color: var(--green); opacity: .53 }
+img { position: relative; width: 73%; aspect-ratio: 1; border-radius: 50%; object-fit: cover; border: 8px solid var(--bg); outline: 1px solid var(--green) }
+section, footer { border-top: 1px solid var(--ink); padding: 38px 0 }
+h2 { font-size: clamp(34px,4vw,46px); margin: 0 0 8px }
+article { display: grid; grid-template-columns: 21% 1fr; padding: 30px 0 }
+article + article { border-top: 1px solid var(--line) }
+article small { padding-top: 4px }
+em { display: block; color: var(--text); font: normal 14px/1.6 system-ui }
+h3 { margin: 0 0 5px; font: 600 22px/1.35 system-ui; letter-spacing: -.025em }
+.authors, strong { font-size: 15px }
+details { margin-top: 12px }
+article a { margin-right: 22px }
+article a svg { width: 15px }
+footer a:first-child { margin-left: auto }
+@media(max-width: 850px) {
+  header { flex-wrap: wrap; gap: 10px; padding: 12px 0 }
+  header { justify-content: space-between }
+  nav { order: 1; width: 100%; justify-content: space-between; gap: 4px }
+  #about { padding: 40px 0; grid-template-columns: 1fr; gap: 26px }
+  .portrait { grid-row: 1; width: min(60vw, 260px); margin: auto }
+  article { grid-template-columns: 1fr; gap: 8px }
+  em { display: inline; margin-left: 10px }
+  .links, footer { gap: 14px; flex-wrap: wrap }
+  nav a, .links a, footer a, footer { font-size: clamp(12px,3.45vw,15px) }
+  #about small { letter-spacing: .06em; font-size: 11px }
+  h1 { font-size: clamp(34px,10vw,62px) }
+  body { font-size: 16px }
+  h3 { font-size: 20px }
+}

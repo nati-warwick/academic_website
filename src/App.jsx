@@ -1,5 +1,108 @@
-import AcademicTabbedWebsiteTemplate from "./AcademicTabbedWebsiteTemplate";
+import { useLayoutEffect, useRef, useState } from 'react'
+import { ArrowUpRight, ArrowUp, Download, Github, GraduationCap, Linkedin, Mail, Moon, Sun } from 'lucide-react'
+import { profiles, publications } from './research'
+
+const experience = [
+  ['2026 – Present', 'Reinforcement Learning Engineer', 'VSIM',
+    'I use vision-language and vision-language-action models to orchestrate lower-level robot policies, selecting and sequencing skills based on the task goal and what the robot sees. I integrate GPU physics into VLearn and train policies for the Unitree Go2, G1 and X-Trainer across thousands of parallel simulations. I evaluate navigation and manipulation on the physical G1 and X-Trainer to identify gaps between simulation and real-world performance.'],
+  ['2022 – 2026', 'PhD Researcher', 'University of Warwick',
+    'I studied how agents learn from offline data and adapt when conditions change. I built reproducible PyTorch benchmarks and mentored PhD students on experimental design.'],
+  ['2021 – 2022', 'Data Scientist (Consultant)', 'Kainos',
+    'I built explainable machine learning pipelines for clients and earned the Google Cloud Professional Machine Learning Engineer certification.'],
+  ['2018 – 2020', 'Quantitative Researcher', 'Superbet',
+    'I developed low-latency Bayesian models for sports pricing and worked with engineers to deploy them on AWS.'],
+]
+const education = [
+  ['2022 – 2026', 'PhD in Reinforcement Learning', 'University of Warwick',
+    'Thesis — From Datasets to Decisions: Leveraging Data for Efficient Online Reinforcement Learning.'],
+  ['2014 – 2018', 'MEng in Information Engineering', 'University of Cambridge',
+    'Honours with Merit. My master’s project explored how recurrent neural networks can model movement in the primary motor cortex.'],
+]
+
+function Timeline({title, entries}) {
+  return <section id={title.toLowerCase()}>
+    <h2>{title}</h2>
+    {entries.map(([dates, role, org, summary]) =>
+      <article key={org}>
+        <small>{dates}</small>
+        <div><h3>{role}</h3><strong>{org}</strong><p>{summary}</p></div>
+      </article>)}
+  </section>
+}
+
+function Portrait() {
+  return <div className="portrait">
+    <svg aria-hidden="true" viewBox="0 0 440 360" fill="none" stroke="currentColor" strokeWidth=".85">
+      {Array.from({length: 30}, (_, i) =>
+        <path key={i} d={`M0 ${264+i*2} C135 ${270-i*6} 210 ${490-i*9} 310 ${128+i*4} Q350 ${2+i*6} 440 ${38+i*7}`} />)}
+    </svg>
+    <img src="/profile.jpg" alt="Natinael rowing" />
+  </div>
+}
 
 export default function App() {
-  return <AcademicTabbedWebsiteTemplate />;
+  const header = useRef(null)
+  useLayoutEffect(() => {
+    const bar = header.current
+    const updateOffset = () => {
+      document.documentElement.style.scrollPaddingTop = `${bar.offsetHeight}px`
+    }
+    updateOffset()
+    const observer = new ResizeObserver(updateOffset)
+    observer.observe(bar)
+    return () => {
+      observer.disconnect()
+      document.documentElement.style.removeProperty('scroll-padding-top')
+    }
+  }, [])
+
+  const [dark, setDark] = useState(() => {
+    let saved
+    try { saved = localStorage.getItem('theme') } catch { /* Storage disabled */ }
+    return saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
+  })
+  function changeTheme() {
+    try { localStorage.setItem('theme', dark ? 'light' : 'dark') } catch { /* Use session state */ }
+    setDark(!dark)
+  }
+  return <div id="top" className={dark ? 'dark' : ''}>
+    <header ref={header}>
+      <nav>{['About','Publications','Experience','Education'].map(label =>
+        <a key={label} href={'#'+label.toLowerCase()}>{label}</a>)}</nav>
+      <button onClick={changeTheme} aria-label={dark ? 'Use light theme' : 'Use dark theme'}>{dark ? <Sun/> : <Moon/>}</button>
+      <a className="cv" href="/cv.pdf">View CV <ArrowUpRight/></a>
+    </header>
+    <main>
+      <div id="about">
+        <div>
+          <small>Reinforcement Learning Engineer · VSIM</small>
+          <h1>Natinael Neggatu</h1>
+          <p>I work at the intersection of reinforcement learning and vision-language models (VLMs) at VSIM. I use VLMs to reason about what a robot should do next and coordinate learned skills to complete long-horizon tasks.</p>
+          <p>My PhD research at the University of Warwick explored how agents can learn from existing data, adapt with fewer trials and stay reliable when conditions change.</p>
+          <div className="links">
+            <a href="mailto:natisol@hotmail.co.uk"><Mail/>Email</a>
+            <a href={profiles.scholar}><GraduationCap/>Scholar</a>
+            <a href={profiles.github}><Github/>GitHub</a>
+            <a href={profiles.linkedin}><Linkedin/>LinkedIn</a>
+          </div>
+        </div>
+        <Portrait/>
+      </div>
+      <section id="publications">
+        <h2>Selected publications</h2>
+        {publications.map(({title, venue, format, abstract, links}) =>
+          <article key={title}>
+            <small>{venue}{format && <em>{format}</em>}</small>
+            <div><h3>{title}</h3>
+              <div className="authors"><b>Natinael Neggatu</b>, Jeremie Houssineau, Giovanni Montana</div>
+              <details><summary>Summary</summary><p>{abstract}</p></details>
+              {links.map(({href,label}) => <a key={href} href={href}>{label}<ArrowUpRight/></a>)}
+            </div>
+          </article>)}
+      </section>
+      <Timeline title="Experience" entries={experience}/>
+      <Timeline title="Education" entries={education}/>
+    </main>
+    <footer>London, UK<a href="/cv.pdf" download><Download/>Download CV</a><a href="#top">Back to top <ArrowUp/></a></footer>
+  </div>
 }
